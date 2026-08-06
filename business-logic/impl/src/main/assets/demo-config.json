@@ -1,0 +1,13 @@
+{
+  "configId": "demo-config",
+  "checkIntervalSeconds": 1,
+  "messages": [
+    {
+      "id": "demo-question",
+      "sendFrom": "2026-01-01T00:00:00Z",
+      "sendUntil": "2030-01-01T00:00:00Z",
+      "timeoutSeconds": 30,
+      "text": "Как прошло ваше знакомство с модулем?"
+    }
+  ]
+}

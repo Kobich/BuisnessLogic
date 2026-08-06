@@ -7,7 +7,6 @@ android {
     namespace = "com.engboost.buisnesslogic"
     compileSdk {
         version = release(36) {
-            minorApiLevel = 1
         }
     }
 
@@ -40,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":business-logic:impl"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

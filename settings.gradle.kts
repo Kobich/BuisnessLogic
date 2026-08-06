@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "BuisnessLogic"
 include(":app")
- 
+include(":business-logic:api")
+include(":business-logic:impl")
