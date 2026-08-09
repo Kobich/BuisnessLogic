@@ -18,3 +18,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
+
+dependencies {
+    api(libs.kotlinx.coroutines.core)
+}

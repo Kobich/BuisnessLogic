@@ -1,0 +1,20 @@
+{
+  "configId": "initial-onboarding",
+  "checkIntervalSeconds": 1,
+  "messages": [
+    {
+      "id": "module-introduction",
+      "sendFrom": "2026-08-09T09:30:00Z",
+      "sendUntil": "2030-01-01T00:00:00Z",
+      "timeoutSeconds": 30,
+      "text": "Как прошло ваше знакомство с модулем?"
+    },
+    {
+      "id": "continue-work",
+      "sendFrom": "2026-08-09T09:32:00Z",
+      "sendUntil": "2030-01-01T00:00:00Z",
+      "timeoutSeconds": 30,
+      "text": "Готовы продолжить работу с бизнес-логикой?"
+    }
+  ]
+}

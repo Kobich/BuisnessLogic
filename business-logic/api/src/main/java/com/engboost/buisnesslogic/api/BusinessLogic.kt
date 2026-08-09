@@ -1,7 +1,13 @@
 package com.engboost.buisnesslogic.api
 
-interface BusinessLogic {
-    fun start(sendMessageToUser: (String) -> Unit)
+import kotlinx.coroutines.flow.Flow
 
-    fun receiveMessageFromUser(message: String)
+interface BusinessLogic {
+    val messagesToUser: Flow<String>
+
+    fun start()
+
+    fun loadConfig(configPath: String)
+
+    fun sendByClient(message: String)
 }
