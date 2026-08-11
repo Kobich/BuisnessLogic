@@ -17,7 +17,7 @@ class BusinessLogicSendWindowTest {
                 config(
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "first-question",
+                            messageId = "first-question",
                             sendFrom = startedAt.plusSeconds(10),
                             sendUntil = startedAt.plusSeconds(20),
                             text = "Первый вопрос",
@@ -55,12 +55,12 @@ class BusinessLogicSendWindowTest {
                 config(
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "expired-question",
+                            messageId = "expired-question",
                             sendFrom = now.minusSeconds(20),
                             sendUntil = now.minusSeconds(10),
                         ),
                         outgoingMessage(
-                            questionId = "current-question",
+                            messageId = "current-question",
                             sendFrom = now,
                             sendUntil = now.plusSeconds(10),
                             text = "Актуальный вопрос",
@@ -78,6 +78,6 @@ class BusinessLogicSendWindowTest {
 
         // 2. Модуль пропускает первое сообщение и сразу публикует второе.
         assertEquals(listOf("Актуальный вопрос"), receivedMessages(businessLogic, count = 1))
-        assertTrue(logger.events.any { it.startsWith("MESSAGE_SKIPPED question=expired-question") })
+        assertTrue(logger.events.any { it.startsWith("MESSAGE_SKIPPED message=expired-question") })
     }
 }

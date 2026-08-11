@@ -21,7 +21,7 @@ internal class AssetBusinessLogicConfigLoader(
             messages = List(messages.length()) { index ->
                 val message = messages.getJSONObject(index)
                 ScheduledOutgoingMessage(
-                    questionId = message.getString("id"),
+                    messageId = message.getString("id"),
                     sendFrom = OffsetDateTime.parse(message.getString("sendFrom")).toInstant(),
                     sendUntil = OffsetDateTime.parse(message.getString("sendUntil")).toInstant(),
                     answerTimeout = Duration.ofSeconds(message.getLong("timeoutSeconds")),

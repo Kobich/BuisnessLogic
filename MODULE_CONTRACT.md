@@ -122,8 +122,8 @@ currentUtcTime >= answerDeadline
 ```text
 NotStarted
 WaitingForConfig
-WaitingForSendWindow(configId, questionId)
-WaitingForAnswer(configId, questionId, answerDeadline)
+WaitingForSendWindow(configId, messageId)
+WaitingForAnswer(configId, messageId, answerDeadline)
 ```
 
 ## Внутреннее устройство `impl`

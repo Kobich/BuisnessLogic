@@ -15,6 +15,7 @@ import java.time.Instant
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 
 /**
  * Общие тестовые двойники для сценариев бизнес-логики.
@@ -74,7 +75,7 @@ internal class RecordingLogger : BusinessLogicLogger {
 
 internal fun createBusinessLogic(
     configLoader: (String) -> BusinessLogicConfig,
-    timeProvider: MutableCurrentTimeProvider,
+    timeProvider: CurrentTimeProvider,
     ticker: ManualTicker = ManualTicker(),
     answerStorage: RecordingAnswerStorage = RecordingAnswerStorage(),
     logger: RecordingLogger = RecordingLogger(),
@@ -89,14 +90,14 @@ internal fun createBusinessLogic(
 }
 
 internal fun outgoingMessage(
-    questionId: String,
+    messageId: String,
     sendFrom: Instant,
     sendUntil: Instant,
     timeoutSeconds: Long = 5,
-    text: String = questionId,
+    text: String = messageId,
 ): ScheduledOutgoingMessage {
     return ScheduledOutgoingMessage(
-        questionId = questionId,
+        messageId = messageId,
         sendFrom = sendFrom,
         sendUntil = sendUntil,
         answerTimeout = Duration.ofSeconds(timeoutSeconds),
@@ -116,5 +117,9 @@ internal fun config(
 }
 
 internal fun receivedMessages(businessLogic: BusinessLogic, count: Int): List<String> {
-    return runBlocking { businessLogic.messagesToUser.take(count).toList() }
+    return runBlocking {
+        withTimeout(1_000) {
+            businessLogic.messagesToUser.take(count).toList()
+        }
+    }
 }

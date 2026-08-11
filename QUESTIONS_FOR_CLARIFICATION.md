@@ -34,7 +34,7 @@
 
 ```text
 configId
-questionId
+messageId
 answerText
 answeredAtUtc
 ```

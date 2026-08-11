@@ -64,7 +64,7 @@ answerDeadline = sentAtUtc + timeoutSeconds
 
 - Ответ относится только к текущему активному сообщению.
 - Ответ принимается только после публикации вопроса в `messagesToUser`.
-- Первый ответ при `currentUtcTime < answerDeadline` сохраняется за текущим `questionId`.
+- Первый ответ при `currentUtcTime < answerDeadline` сохраняется за текущим `messageId`.
 - Ответ при `currentUtcTime >= answerDeadline` считается просроченным и не сохраняется.
 - После первого ответа вопрос завершается.
 - Один вход пользователя не переносится на следующее сообщение.
@@ -76,7 +76,7 @@ answerDeadline = sentAtUtc + timeoutSeconds
 
 ```text
 configId
-questionId
+messageId
 answerText
 answeredAtUtc
 ```
@@ -106,8 +106,8 @@ answeredAtUtc
 ```text
 NotStarted
 WaitingForConfig
-WaitingForSendWindow(configId, questionId)
-WaitingForAnswer(configId, questionId, answerDeadline)
+WaitingForSendWindow(configId, messageId)
+WaitingForAnswer(configId, messageId, answerDeadline)
 ```
 
 - `NotStarted` — модуль еще не запущен.

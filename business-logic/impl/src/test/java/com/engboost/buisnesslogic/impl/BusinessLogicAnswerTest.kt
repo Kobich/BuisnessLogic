@@ -8,6 +8,41 @@ import org.junit.Test
 
 class BusinessLogicAnswerTest {
     @Test
+    fun `ignores blank answer and keeps waiting for valid answer`() {
+        val now = Instant.parse("2026-08-10T05:00:00Z")
+        val timeProvider = MutableCurrentTimeProvider(now)
+        val answerStorage = RecordingAnswerStorage()
+        val logger = RecordingLogger()
+        val businessLogic = createBusinessLogic(
+            configLoader = {
+                config(
+                    messages = listOf(
+                        outgoingMessage(
+                            messageId = "message",
+                            sendFrom = now,
+                            sendUntil = now.plusSeconds(10),
+                        ),
+                    ),
+                )
+            },
+            timeProvider = timeProvider,
+            answerStorage = answerStorage,
+            logger = logger,
+        )
+
+        businessLogic.start()
+        businessLogic.loadConfig("config.json")
+        businessLogic.sendByClient("   ")
+
+        assertTrue(answerStorage.answers.isEmpty())
+        assertTrue(logger.events.contains("USER_MESSAGE_IGNORED reason=blank"))
+
+        businessLogic.sendByClient("Valid answer")
+
+        assertEquals("Valid answer", answerStorage.answers.single().answerText)
+    }
+
+    @Test
     fun `saves valid answer and publishes next message`() {
         val startedAt = Instant.parse("2026-08-10T05:00:00Z")
         val timeProvider = MutableCurrentTimeProvider(startedAt)
@@ -17,13 +52,13 @@ class BusinessLogicAnswerTest {
                 config(
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "first-question",
+                            messageId = "first-question",
                             sendFrom = startedAt,
                             sendUntil = startedAt.plusSeconds(10),
                             text = "Первый вопрос",
                         ),
                         outgoingMessage(
-                            questionId = "second-question",
+                            messageId = "second-question",
                             sendFrom = startedAt,
                             sendUntil = startedAt.plusSeconds(10),
                             text = "Второй вопрос",
@@ -49,7 +84,7 @@ class BusinessLogicAnswerTest {
             listOf(
                 AnswerRecord(
                     configId = "config-1",
-                    questionId = "first-question",
+                    messageId = "first-question",
                     answerText = "Первый ответ",
                     answeredAt = startedAt.plusSeconds(2),
                 ),
@@ -69,7 +104,7 @@ class BusinessLogicAnswerTest {
                 config(
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "first-question",
+                            messageId = "first-question",
                             sendFrom = startedAt,
                             sendUntil = startedAt.plusSeconds(10),
                         ),
@@ -91,7 +126,7 @@ class BusinessLogicAnswerTest {
 
         // 3. Ответ не сохранен, а единственный вопрос и конфиг завершены.
         assertTrue(answerStorage.answers.isEmpty())
-        assertTrue(logger.events.any { it.startsWith("USER_MESSAGE_LATE question=first-question") })
+        assertTrue(logger.events.any { it.startsWith("USER_MESSAGE_LATE message=first-question") })
         assertTrue(logger.events.any { it == "CONFIG_FINISHED config=config-1" })
     }
 }

@@ -20,7 +20,7 @@ class BusinessLogicConfigLifecycleTest {
                     configId = path,
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "question",
+                            messageId = "question",
                             sendFrom = now,
                             sendUntil = now.plusSeconds(10),
                         ),
@@ -53,7 +53,7 @@ class BusinessLogicConfigLifecycleTest {
                 config(
                     messages = listOf(
                         outgoingMessage(
-                            questionId = "question",
+                            messageId = "question",
                             sendFrom = now,
                             sendUntil = now.plusSeconds(10),
                         ),
@@ -79,7 +79,7 @@ class BusinessLogicConfigLifecycleTest {
             listOf(
                 AnswerRecord(
                     configId = "config-1",
-                    questionId = "question",
+                    messageId = "question",
                     answerText = "Новый ответ",
                     answeredAt = now,
                 ),

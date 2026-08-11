@@ -10,7 +10,7 @@ internal data class BusinessLogicConfig(
 )
 
 internal data class ScheduledOutgoingMessage(
-    val questionId: String,
+    val messageId: String,
     val sendFrom: Instant,
     val sendUntil: Instant,
     val answerTimeout: Duration,
