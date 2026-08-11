@@ -1,13 +1,18 @@
 # UI module
 
-Production-исходники модуля находятся в `src/main/java`.
+Модуль содержит адаптированный Compose UI чата из ToolNeuron без зависимостей на его Hilt, ViewModel, inference и сервисы.
 
-`src/legacy/java` содержит полный UI, перенесенный из ToolNeuron. Он намеренно не
-подключен к Android source sets, потому что зависит от моделей, сервисов, Hilt,
-navigation, inference и ресурсов исходного приложения. Файлы сохранены как источник
-визуальных решений и должны переноситься в production-код небольшими независимыми
-частями.
+Production-код находится в `src/main/java`. Полный исходный UI ToolNeuron сохранён в `src/legacy/java` как справочный материал и не подключён к Android source sets.
 
-Текущая production-часть содержит минимальный stateless-чат в пакете
-`com.engboost.buisnesslogic.ui.chat`. Модуль не зависит от реализации бизнес-логики:
-приложение передает список сообщений и callback отправки через параметры `ChatScreen`.
+## Подключённые компоненты
+
+- `ChatDrawerContent` — список чатов.
+- `ChatScreen` — готовая оболочка чата.
+- `ChatMessageList` и `MessageBubble` — сообщения пользователя и модуля.
+- `MarkdownText`, `MathRenderer` и `SyntaxHighlight` — форматирование ответов.
+- `ToolNeuronTheme`, Figtree, Maple Mono, `Dimens` и `TnShapes` — визуальная система.
+- `ChatInput` — поле ввода и нижняя панель действий.
+
+Рабочими callbacks сейчас являются открытие чата, возврат и отправка текста. Инструменты, микрофон, контекст и Store отображаются как заготовки и пока ничего не выполняют.
+
+Готовая инструкция подключения находится в корневом `INTEGRATION_GUIDE.md`. Текущий пример использования находится в `app/src/main/java/com/engboost/buisnesslogic/MainActivity.kt`.
