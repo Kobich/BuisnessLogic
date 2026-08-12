@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -35,8 +35,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.engboost.buisnesslogic.ui.toolneuron.markdown.MarkdownText
-import com.engboost.buisnesslogic.ui.toolneuron.markdown.ThinkingBlock
+import com.engboost.buisnesslogic.ui.toolneuron.components.markdown.MarkdownText
+import com.engboost.buisnesslogic.ui.toolneuron.components.markdown.ThinkingBlock
 import com.engboost.buisnesslogic.ui.toolneuron.model.ChatMessage
 import com.engboost.buisnesslogic.ui.toolneuron.model.MessageKind
 import com.engboost.buisnesslogic.ui.toolneuron.icons.TnIcons

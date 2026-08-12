@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -56,7 +56,7 @@ fun CitationStrip(citations: List<Citation>) {
     val subtitle = buildString {
         append(grouped.size)
         append(if (grouped.size == 1) " doc" else " docs")
-        append(" · ")
+        append(" В· ")
         append(citations.size)
         append(if (citations.size == 1) " chunk" else " chunks")
     }
@@ -187,7 +187,7 @@ private fun DocGroupRow(group: DocCitationGroup, onChunkTap: (Citation) -> Unit)
                         maxLines = 1,
                     )
                     Text(
-                        text = "${group.citations.size} chunk${if (group.citations.size == 1) "" else "s"} · " +
+                        text = "${group.citations.size} chunk${if (group.citations.size == 1) "" else "s"} В· " +
                             (if (cited) "cited" else "possibly used"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),

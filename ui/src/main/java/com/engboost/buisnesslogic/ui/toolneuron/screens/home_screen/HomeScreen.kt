@@ -1,6 +1,5 @@
-package com.engboost.buisnesslogic.ui.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,8 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Alignment
-import com.engboost.buisnesslogic.ui.toolneuron.chat.ChatMessageList
 import com.engboost.buisnesslogic.ui.toolneuron.components.ActionButton
 import com.engboost.buisnesslogic.ui.toolneuron.icons.TnIcons
 import com.engboost.buisnesslogic.ui.toolneuron.model.ChatMessage
@@ -27,18 +26,19 @@ import com.engboost.buisnesslogic.ui.toolneuron.theme.LocalTnShapes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ChatScreen(
+fun HomeScreen(
     title: String,
     messages: List<ChatMessage>,
     canSend: Boolean,
-    onBack: () -> Unit,
+    onNavigationClick: () -> Unit,
     onSend: (String) -> Unit,
+    navigationIcon: ImageVector = TnIcons.ArrowLeft,
+    navigationContentDescription: String = "Назад",
+    showNavigationIcon: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val dimens = LocalDimens.current
     val shapes = LocalTnShapes.current
-    BackHandler(onBack = onBack)
-
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -60,12 +60,14 @@ fun ChatScreen(
                     }
                 },
                 navigationIcon = {
-                    ActionButton(
-                        onClickListener = onBack,
-                        icon = TnIcons.ArrowLeft,
-                        contentDescription = "Назад",
-                        modifier = Modifier.padding(start = dimens.screenPadding),
-                    )
+                    if (showNavigationIcon) {
+                        ActionButton(
+                            onClickListener = onNavigationClick,
+                            icon = navigationIcon,
+                            contentDescription = navigationContentDescription,
+                            modifier = Modifier.padding(start = dimens.screenPadding),
+                        )
+                    }
                 },
                 actions = {
                     Surface(
@@ -101,7 +103,7 @@ fun ChatScreen(
             )
         },
         bottomBar = {
-            ChatInput(
+            HomeScreenBottomBar(
                 enabled = canSend,
                 onSend = onSend,
             )

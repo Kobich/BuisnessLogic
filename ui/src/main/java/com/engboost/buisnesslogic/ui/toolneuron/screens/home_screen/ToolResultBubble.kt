@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
@@ -88,8 +88,8 @@ fun ToolResultBubble(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = when {
-                            parsed.error != null -> "${message.modelName.ifEmpty { "tool" }} · error"
-                            parsed.query != null -> "${message.modelName.ifEmpty { "tool" }} · \"${parsed.query}\""
+                            parsed.error != null -> "${message.modelName.ifEmpty { "tool" }} В· error"
+                            parsed.query != null -> "${message.modelName.ifEmpty { "tool" }} В· \"${parsed.query}\""
                             else -> message.modelName.ifEmpty { "tool" }
                         },
                         style = MaterialTheme.typography.labelMedium,
@@ -199,7 +199,7 @@ private fun ResultsFootnote(results: List<ToolResultEntry>) {
     val text = buildString {
         append(results.size)
         append(if (results.size == 1) " result" else " results")
-        append(" · ")
+        append(" В· ")
         append(domainCount)
         append(if (domainCount == 1) " source" else " sources")
     }
@@ -230,7 +230,7 @@ private fun summarize(results: List<ToolResultEntry>): String {
     val domains = results.map { hostOf(it.url) }.distinct()
     val count = results.size
     val source = if (domains.size == 1) domains.first() else "${domains.size} sources"
-    return "$count ${if (count == 1) "result" else "results"} · $source"
+    return "$count ${if (count == 1) "result" else "results"} В· $source"
 }
 
 private data class ToolPayload(

@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +37,7 @@ import com.engboost.buisnesslogic.ui.toolneuron.theme.LocalDimens
 import com.engboost.buisnesslogic.ui.toolneuron.theme.LocalTnShapes
 
 @Composable
-internal fun ChatInput(
+fun HomeScreenBottomBar(
     enabled: Boolean,
     onSend: (String) -> Unit,
     modifier: Modifier = Modifier,

@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.markdown
+package com.engboost.buisnesslogic.ui.toolneuron.components.markdown
 
 import android.content.Context
 import android.widget.Toast
@@ -651,7 +651,7 @@ private fun AnnotatedString.Builder.appendFormatted(text: String, colors: Inline
                     i = end
                 } else { append(text[i]); i++ }
             }
-            // Default вЂ” handle surrogates
+            // Default — handle surrogates
             else -> {
                 val c = text[i]
                 if (c.isHighSurrogate() && i + 1 < text.length && text[i + 1].isLowSurrogate()) {

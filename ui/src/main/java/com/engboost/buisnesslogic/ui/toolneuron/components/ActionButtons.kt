@@ -2,6 +2,7 @@ package com.engboost.buisnesslogic.ui.toolneuron.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,6 +31,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -101,6 +108,80 @@ fun ActionToggleButton(
             contentDescription = contentDescription,
             modifier = Modifier.padding(dimens.actionIconPadding),
         )
+    }
+}
+
+@Composable
+fun <T> ActionToggleGroup(
+    items: List<T>,
+    selectedItem: T,
+    onItemSelected: (T) -> Unit,
+    itemLabel: (T) -> String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    height: androidx.compose.ui.unit.Dp = LocalDimens.current.actionIconSize,
+) {
+    if (items.isEmpty()) return
+
+    val shapes = LocalTnShapes.current
+    val selectedIndex = items.indexOf(selectedItem).coerceAtLeast(0)
+
+    Surface(
+        modifier = modifier.fillMaxWidth().height(height),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
+        shape = shapes.actionIcon,
+    ) {
+        BoxWithConstraints {
+            val itemWidth = maxWidth / items.size
+            val indicatorOffset by animateDpAsState(
+                targetValue = itemWidth * selectedIndex,
+                label = "toggleIndicatorOffset",
+            )
+            Box(
+                modifier = Modifier
+                    .offset(x = indicatorOffset + 2.dp)
+                    .padding(vertical = 2.dp)
+                    .width(itemWidth - 4.dp)
+                    .height(height - 4.dp)
+                    .background(MaterialTheme.colorScheme.primary, shapes.actionIcon),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().height(height),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                items.forEachIndexed { index, item ->
+                    val isSelected = index == selectedIndex
+                    val contentColor by animateColorAsState(
+                        targetValue = when {
+                            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            isSelected -> MaterialTheme.colorScheme.onPrimary
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        label = "toggleItemColor$index",
+                    )
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(height)
+                            .clip(shapes.actionIcon)
+                            .clickable(
+                                enabled = enabled,
+                                interactionSource = remember(index) { MutableInteractionSource() },
+                                indication = null,
+                                onClick = { onItemSelected(item) },
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = itemLabel(item),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = contentColor,
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

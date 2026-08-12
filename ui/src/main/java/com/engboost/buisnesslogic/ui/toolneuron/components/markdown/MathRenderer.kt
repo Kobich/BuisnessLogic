@@ -1,9 +1,9 @@
-package com.engboost.buisnesslogic.ui.toolneuron.markdown
+package com.engboost.buisnesslogic.ui.toolneuron.components.markdown
 
 /**
- * LaTeX/Typst math expression в†’ Unicode rendering engine.
+ * LaTeX/Typst math expression → Unicode rendering engine.
  * 600+ symbol mappings, font commands, accents, environments.
- * All functions are pure вЂ” no Compose dependencies.
+ * All functions are pure — no Compose dependencies.
  */
 
 private val mathSymbols = mapOf(

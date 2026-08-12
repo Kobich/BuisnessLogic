@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.markdown
+package com.engboost.buisnesslogic.ui.toolneuron.components.markdown
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable

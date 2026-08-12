@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import android.content.Context
 import android.widget.Toast

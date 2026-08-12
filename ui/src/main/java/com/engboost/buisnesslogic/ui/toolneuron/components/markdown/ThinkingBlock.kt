@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.markdown
+package com.engboost.buisnesslogic.ui.toolneuron.components.markdown
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode

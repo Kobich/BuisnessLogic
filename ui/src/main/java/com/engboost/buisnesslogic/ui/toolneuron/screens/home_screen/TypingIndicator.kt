@@ -1,4 +1,4 @@
-package com.engboost.buisnesslogic.ui.toolneuron.chat
+package com.engboost.buisnesslogic.ui.toolneuron.screens.home_screen
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
