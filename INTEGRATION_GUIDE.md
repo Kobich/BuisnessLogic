@@ -32,6 +32,8 @@ dependencies {
 
 Минимальные требования текущей реализации: `minSdk 31`, Java 11, Kotlin Coroutines, `google()` и `mavenCentral()`.
 
+Пример ниже использует `lifecycleScope`; для него добавьте `androidx.lifecycle:lifecycle-runtime-ktx` или используйте собственный `CoroutineScope` приложения.
+
 ## 2. Положить конфиг в assets
 
 Production-реализация читает JSON из `assets`. Например:
