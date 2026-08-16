@@ -1,137 +1,52 @@
 package com.engboost.buisnesslogic
 
+import android.content.res.Resources
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import com.engboost.buisnesslogic.api.BusinessLogic
-import com.engboost.buisnesslogic.data.ThemeController
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.ViewModelProvider
+import com.engboost.buisnesslogic.chat.BusinessChatViewModel
 import com.engboost.buisnesslogic.impl.BusinessLogicFactory
-import com.engboost.buisnesslogic.ui.toolneuron.model.Chat
-import com.engboost.buisnesslogic.ui.toolneuron.model.ChatMessage
-import com.engboost.buisnesslogic.ui.toolneuron.screens.system_ui.AppScaffold
-import com.engboost.buisnesslogic.ui.toolneuron.theme.ThemeMode
-import com.engboost.buisnesslogic.ui.toolneuron.theme.ToolNeuronTheme
-import com.engboost.buisnesslogic.ui.toolneuron.util.ProvideWindowMetrics
+import com.engboost.buisnesslogic.ui.session.SessionChatUi
 
-private const val BUSINESS_CHAT_ID = "active-config"
 private const val ACTIVE_CONFIG_PATH = "configs/active-config.json"
 
-class MainActivity : ComponentActivity() {
-    private val businessLogic: BusinessLogic by lazy {
-        BusinessLogicFactory.create(applicationContext)
+class MainActivity : AppCompatActivity() {
+    private var sessionTheme: Resources.Theme? = null
+
+    private val chatViewModel by lazy {
+        BusinessChatViewModel.Factory(
+            businessLogic = BusinessLogicFactory.create(applicationContext),
+            configPath = ACTIVE_CONFIG_PATH,
+        ).let { factory ->
+            ViewModelProvider(this, factory)[BusinessChatViewModel::class.java]
+        }
     }
-    private val themeController: ThemeController by lazy {
-        ThemeController(applicationContext)
+
+    override fun getTheme(): Resources.Theme {
+        return sessionTheme ?: super.getTheme().also { theme ->
+            theme.applyStyle(com.engboost.buisnesslogic.ui.R.style.Classic_Dark, true)
+            sessionTheme = theme
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        window.isNavigationBarContrastEnforced = false
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
         setContent {
-            val mode by themeController.mode.collectAsState()
-            val palette by themeController.palette.collectAsState()
-            val systemDark = isSystemInDarkTheme()
-            val darkTheme = when (mode) {
-                ThemeMode.SYSTEM -> systemDark
-                ThemeMode.LIGHT -> false
-                ThemeMode.DARK -> true
-            }
-
-            ToolNeuronTheme(darkTheme = darkTheme, palette = palette) {
-                ProvideWindowMetrics {
-                    BusinessLogicContent(
-                        businessLogic = businessLogic,
-                        themeController = themeController,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BusinessLogicContent(
-    businessLogic: BusinessLogic,
-    themeController: ThemeController,
-) {
-    val createdAt = remember { System.currentTimeMillis() }
-    val messages = remember { mutableStateListOf<ChatMessage>() }
-    val chats = remember {
-        mutableStateListOf(
-            Chat(
-                id = BUSINESS_CHAT_ID,
-                title = "Бизнес-логика",
-                modelId = "business-logic",
-                modelName = "Активный конфиг",
-                createdAt = createdAt,
-                updatedAt = createdAt,
-            ),
-        )
-    }
-    val mode by themeController.mode.collectAsState()
-    val palette by themeController.palette.collectAsState()
-    var currentChatId by remember { mutableStateOf(BUSINESS_CHAT_ID) }
-    var canSendAnswer by remember { mutableStateOf(false) }
-
-    fun updateBusinessChat() {
-        val chatIndex = chats.indexOfFirst { it.id == BUSINESS_CHAT_ID }
-        if (chatIndex >= 0) {
-            chats[chatIndex] = chats[chatIndex].copy(
-                updatedAt = System.currentTimeMillis(),
-                messageCount = messages.count { it.chatId == BUSINESS_CHAT_ID },
+            val uiState by chatViewModel.uiState.collectAsState()
+            SessionChatUi(
+                state = uiState,
+                onConversationSelected = chatViewModel::onConversationOpened,
+                onSendMessage = chatViewModel::onMessageSubmitted,
             )
         }
     }
-
-    LaunchedEffect(businessLogic) {
-        businessLogic.messagesToUser.collect { text ->
-            messages += ChatMessage(
-                id = "module-${messages.size}",
-                chatId = BUSINESS_CHAT_ID,
-                role = "assistant",
-                content = text,
-                timestamp = System.currentTimeMillis(),
-            )
-            updateBusinessChat()
-            canSendAnswer = true
-        }
-    }
-    LaunchedEffect(businessLogic) {
-        businessLogic.start()
-        businessLogic.loadConfig(ACTIVE_CONFIG_PATH)
-    }
-
-    AppScaffold(
-        chats = chats,
-        currentChatId = currentChatId,
-        messages = messages,
-        canSend = canSendAnswer,
-        themeMode = mode,
-        colorPalette = palette,
-        onChatSelected = { currentChatId = it },
-        onSend = { text ->
-            messages += ChatMessage(
-                id = "user-${messages.size}",
-                chatId = currentChatId,
-                role = "user",
-                content = text,
-                timestamp = System.currentTimeMillis(),
-            )
-            updateBusinessChat()
-            businessLogic.sendByClient(text)
-            canSendAnswer = false
-        },
-        onThemeModeSelected = themeController::setMode,
-        onColorPaletteSelected = themeController::setPalette,
-    )
 }

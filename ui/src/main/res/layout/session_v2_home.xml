@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/classic_dark_0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/session_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/input_bar_height">
+
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="@dimen/medium_spacing">
+
+                <TextView
+                    android:layout_width="@dimen/very_small_profile_picture_size"
+                    android:layout_height="@dimen/very_small_profile_picture_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/session_v2_avatar_background"
+                    android:gravity="center"
+                    android:text="B"
+                    android:textColor="@color/classic_dark_6"
+                    android:textSize="@dimen/small_font_size" />
+
+                <View
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="end|bottom"
+                    android:layout_marginEnd="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:background="@drawable/session_v2_fab_background" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/sessionHeaderImage"
+                android:layout_width="125dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="Session"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_session" />
+
+            <ImageButton
+                android:id="@+id/searchViewContainer"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/small_spacing"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Search chats"
+                android:padding="12dp"
+                android:src="@drawable/ic_search"
+                android:tint="@color/classic_dark_6" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/sessionConversationList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="172dp" />
+
+            <ImageButton
+                android:id="@+id/newConversationButton"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="@dimen/new_conversation_button_bottom_offset"
+                android:background="@drawable/session_v2_fab_background"
+                android:contentDescription="New chat"
+                android:padding="12dp"
+                android:src="@drawable/ic_plus"
+                android:tint="@color/classic_dark_0" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

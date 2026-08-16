@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.BuisnessLogic" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.BuisnessLogic" parent="Theme.Session.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/classic_dark_0</item>
+        <item name="android:navigationBarColor">@color/classic_dark_1</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
 </resources>

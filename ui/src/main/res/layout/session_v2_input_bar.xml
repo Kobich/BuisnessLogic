@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/classic_dark_1">
+
+    <LinearLayout
+        android:id="@+id/inputBarLinearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:background="@color/separator" />
+
+        <LinearLayout
+            android:id="@+id/inputBarAdditionalContentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/medium_spacing"
+            android:paddingVertical="@dimen/small_spacing">
+
+            <FrameLayout
+                android:id="@+id/attachmentsButtonContainer"
+                android:layout_width="@dimen/input_bar_button_expanded_size"
+                android:layout_height="@dimen/input_bar_button_expanded_size"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true">
+
+                <ImageButton
+                    android:id="@+id/attachmentsButton"
+                    android:layout_width="@dimen/input_bar_button_collapsed_size"
+                    android:layout_height="@dimen/input_bar_button_collapsed_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/session_v2_input_button_background"
+                    android:contentDescription="Attach file"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_plus"
+                    android:tint="@color/classic_dark_6" />
+            </FrameLayout>
+
+            <EditText
+                android:id="@+id/inputBarEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginHorizontal="@dimen/medium_spacing"
+                android:layout_toEndOf="@+id/attachmentsButtonContainer"
+                android:layout_toStartOf="@+id/microphoneOrSendButtonContainer"
+                android:background="@null"
+                android:gravity="center_vertical"
+                android:hint="Message"
+                android:imeOptions="actionSend|flagNoExtractUi"
+                android:inputType="text|textCapSentences|textMultiLine|textAutoComplete"
+                android:maxLines="6"
+                android:minHeight="@dimen/input_bar_button_expanded_size"
+                android:textColor="@color/classic_dark_6"
+                android:textColorHint="@color/classic_dark_5"
+                android:textSize="@dimen/medium_font_size" />
+
+            <FrameLayout
+                android:id="@+id/microphoneOrSendButtonContainer"
+                android:layout_width="@dimen/input_bar_button_expanded_size"
+                android:layout_height="@dimen/input_bar_button_expanded_size"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true">
+
+                <ImageButton
+                    android:id="@+id/microphoneButton"
+                    android:layout_width="@dimen/input_bar_button_collapsed_size"
+                    android:layout_height="@dimen/input_bar_button_collapsed_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/session_v2_input_button_background"
+                    android:contentDescription="Record voice message"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_mic"
+                    android:tint="@color/classic_dark_6" />
+
+                <ImageButton
+                    android:id="@+id/sendButton"
+                    android:layout_width="@dimen/input_bar_button_collapsed_size"
+                    android:layout_height="@dimen/input_bar_button_collapsed_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/session_v2_send_button_background"
+                    android:contentDescription="Send message"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_arrow_up"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </RelativeLayout>
+    </LinearLayout>
+</FrameLayout>
