@@ -1,0 +1,10 @@
+<resources>
+    <string name="session_recording">Recording…</string>
+    <string name="session_voice">Voice message</string>
+    <string name="session_stop">Stop</string>
+    <string name="session_error">Cannot open this file</string>
+    <string name="session_mic">Microphone permission is required</string>
+    <string name="session_failed">Could not save recording</string>
+    <string name="session_file">File</string>
+    <string name="session_send">Send</string>
+</resources>

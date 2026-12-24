@@ -1,0 +1,10 @@
+<resources>
+    <string name="session_recording">Идёт запись…</string>
+    <string name="session_voice">Голосовое сообщение</string>
+    <string name="session_stop">Остановить</string>
+    <string name="session_error">Не удалось открыть файл</string>
+    <string name="session_mic">Нужен доступ к микрофону</string>
+    <string name="session_failed">Не удалось сохранить запись</string>
+    <string name="session_file">Файл</string>
+    <string name="session_send">Отправить</string>
+</resources>

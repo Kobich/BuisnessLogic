@@ -2,9 +2,10 @@
 <resources>
 
     <style name="Theme.BuisnessLogic" parent="Theme.Session.DayNight.NoActionBar">
-        <item name="android:statusBarColor">@color/classic_dark_0</item>
-        <item name="android:navigationBarColor">@color/classic_dark_1</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/classic_light_6</item>
+        <item name="android:statusBarColor">@color/classic_light_6</item>
+        <item name="android:navigationBarColor">@color/classic_light_5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

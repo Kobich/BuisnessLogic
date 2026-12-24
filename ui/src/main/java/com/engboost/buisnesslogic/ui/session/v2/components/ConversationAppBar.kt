@@ -1,6 +1,10 @@
 package com.engboost.buisnesslogic.ui.session.v2.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -17,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,16 +35,20 @@ fun ConversationAppBar(
     title: String,
     avatarLabel: String,
     onBackPressed: () -> Unit,
+    onInfo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val background = colorResource(R.color.classic_dark_0)
-    val textColor = colorResource(R.color.classic_dark_6)
+    val background = MaterialTheme.colorScheme.background
+    val textColor = MaterialTheme.colorScheme.onBackground
 
     CenterAlignedTopAppBar(
         modifier = modifier,
         title = {
             Text(
                 text = title,
+                modifier = Modifier.clickable(onClick = onInfo),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 color = textColor,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
@@ -50,7 +58,7 @@ fun ConversationAppBar(
             IconButton(onClick = onBackPressed) {
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_left),
-                    contentDescription = "Back to chats",
+                    contentDescription = stringResource(R.string.session_back),
                     tint = textColor,
                 )
             }
@@ -58,9 +66,11 @@ fun ConversationAppBar(
         actions = {
             Box(
                 modifier = Modifier
+                    .padding(horizontal = 12.dp)
                     .size(36.dp)
                     .clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(colorResource(R.color.accent_red)),
+                    .background(colorResource(R.color.accent_red))
+                    .clickable(onClick = onInfo),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

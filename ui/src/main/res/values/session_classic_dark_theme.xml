@@ -40,8 +40,38 @@
         <item name="colorAccent">@color/accent_green</item>
     </style>
 
-    <!-- Session applies this overlay to Theme.Session.DayNight at runtime. -->
+    <style name="Classic.Light">
+        <item name="theme_type">light</item>
+        <item name="isLightTheme">true</item>
+        <item name="android:isLightTheme">true</item>
+        <item name="android:colorBackground">@color/classic_light_6</item>
+        <item name="android:windowBackground">@color/classic_light_6</item>
+        <item name="colorPrimary">@color/classic_light_6</item>
+        <item name="backgroundSecondary">@color/classic_light_5</item>
+        <item name="android:textColorPrimary">@color/classic_light_0</item>
+        <item name="android:textColorSecondary">@color/classic_light_1</item>
+        <item name="android:textColorTertiary">@color/classic_light_1</item>
+        <item name="android:colorControlHighlight">@color/classic_light_3</item>
+        <item name="colorControlNormal">?android:textColorPrimary</item>
+        <item name="colorControlActivated">?colorAccent</item>
+        <item name="accentText">@color/classic_light_0</item>
+        <item name="colorDividerBackground">@color/classic_light_3</item>
+        <item name="sessionLogoTint">@color/classic_light_0</item>
+        <item name="unreadIndicatorBackgroundColor">@color/accent_green</item>
+        <item name="unreadIndicatorTextColor">@color/classic_light_0</item>
+        <item name="message_received_background_color">@color/classic_light_4</item>
+        <item name="message_received_text_color">@color/classic_light_0</item>
+        <item name="message_sent_background_color">@color/accent_green</item>
+        <item name="message_sent_text_color">@color/classic_light_0</item>
+        <item name="message_status_color">@color/classic_light_1</item>
+        <item name="input_bar_text_hint">@color/classic_light_1</item>
+        <item name="input_bar_text_user">@color/classic_light_0</item>
+        <item name="input_bar_button_background">@color/classic_light_4</item>
+        <item name="input_bar_button_text_color">@color/classic_light_0</item>
+    </style>
+
     <style name="Classic.Dark">
+        <item name="android:isLightTheme">false</item>
         <item name="colorPrimary">@color/classic_dark_0</item>
         <item name="colorPrimaryDark">@color/classic_dark_0</item>
         <item name="colorAccent">@color/accent_green</item>

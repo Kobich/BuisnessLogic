@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/classic_dark_0"
+    android:background="?colorPrimary"
+    android:foreground="?android:attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:minHeight="78dp"
     android:orientation="horizontal">
@@ -16,8 +17,8 @@
         android:layout_marginBottom="@dimen/medium_spacing"
         android:background="@drawable/session_v2_avatar_background"
         android:gravity="center"
-        android:text="B"
-        android:textColor="@color/classic_dark_6"
+        android:maxLines="1"
+        android:textColor="?android:textColorPrimary"
         android:textSize="@dimen/large_font_size" />
 
     <LinearLayout
@@ -33,7 +34,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/classic_dark_6"
+            android:textColor="?android:textColorPrimary"
             android:textSize="@dimen/large_font_size"
             android:textStyle="bold" />
 
@@ -44,7 +45,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/classic_dark_6"
+            android:textColor="?android:textColorPrimary"
             android:textSize="@dimen/medium_font_size" />
     </LinearLayout>
 
@@ -59,20 +60,21 @@
             android:id="@+id/timestampTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/classic_dark_5"
+            android:textColor="?android:textColorTertiary"
             android:textSize="@dimen/small_font_size" />
 
         <TextView
             android:id="@+id/unreadCountTextView"
             android:layout_width="wrap_content"
-            android:layout_height="20dp"
+            android:layout_height="wrap_content"
+            android:minHeight="20dp"
             android:layout_marginTop="@dimen/very_small_spacing"
             android:background="@drawable/rounded_rectangle"
-            android:backgroundTint="@color/accent_green"
+            android:backgroundTint="?unreadIndicatorBackgroundColor"
             android:gravity="center"
             android:minWidth="20dp"
             android:paddingHorizontal="@dimen/very_small_spacing"
-            android:textColor="@color/classic_dark_0"
+            android:textColor="?unreadIndicatorTextColor"
             android:textSize="@dimen/very_small_font_size"
             android:textStyle="bold" />
     </LinearLayout>

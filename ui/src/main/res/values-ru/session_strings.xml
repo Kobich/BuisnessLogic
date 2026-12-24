@@ -1,0 +1,17 @@
+<resources>
+    <string name="session_sent">Отправлено</string>
+    <string name="session_profile">Имя профиля</string>
+    <string name="session_back">К списку чатов</string>
+    <string name="session_new">Новый чат</string>
+    <string name="session_search">Поиск по чатам и сообщениям</string>
+    <string name="session_attach">Прикрепить файл</string>
+    <string name="session_record">Записать голосовое сообщение</string>
+    <string name="session_send">Отправить</string>
+    <string name="session_message">Сообщение</string>
+    <string name="session_empty">Ничего не найдено</string>
+    <string name="session_disabled">Ответы недоступны</string>
+    <string name="session_info">О чате</string>
+    <string name="session_copy">Копировать</string>
+    <string name="session_messages">Сообщений: %1$d</string>
+    <string name="session_name">Название чата</string>
+</resources>

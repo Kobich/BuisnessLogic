@@ -28,12 +28,14 @@ class SessionConversationAdapter(
         private val root: ViewGroup,
         private val onConversationSelected: (String) -> Unit,
     ) : RecyclerView.ViewHolder(root) {
+        private val avatar = root.findViewById<TextView>(R.id.profilePictureView)
         private val title = root.findViewById<TextView>(R.id.conversationViewDisplayName)
         private val preview = root.findViewById<TextView>(R.id.snippetTextView)
         private val timestamp = root.findViewById<TextView>(R.id.timestampTextView)
         private val unread = root.findViewById<TextView>(R.id.unreadCountTextView)
 
         fun bind(conversation: SessionConversation) {
+            avatar.text = conversation.title.take(1).uppercase()
             title.text = conversation.title
             preview.text = conversation.preview
             timestamp.text = conversation.timestamp

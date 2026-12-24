@@ -61,9 +61,33 @@ app/src/main/java/com/engboost/buisnesslogic/
 └── chat/BusinessChatViewModel.kt     # связка UI и BusinessLogic
 ```
 
+### Выбор темы при интеграции
+
+Передайте в `SessionChatUi` тот же Boolean, которым приложение выбирает свою тему.
+
+```kotlin
+SessionChatUi(
+    state = uiState,
+    onConversationSelected = onOpenChat,
+    onSendMessage = onSend,
+    actions = actions,
+    isDarkTheme = appIsDarkTheme,
+)
+```
+
+| Значение `isDarkTheme` | Результат |
+| --- | --- |
+| `false` | Classic Light |
+| `true` | Classic Dark |
+| Параметр пропущен | Выбор одной из этих двух тем по настройке Android |
+
+Если у приложения есть ручной выбор темы, всегда передавайте его итоговое значение, даже когда оно отличается от системного. Отдельная настройка для чата не нужна. Не определяйте тему по цвету фона и не меняйте `Activity.getTheme()`.
+
+`SessionTheme.kt` применяет один набор атрибутов к Compose и XML. Для дополнительных Compose-диалогов можно использовать `SessionTheme(isDarkTheme = appIsDarkTheme) { ... }`. Цветом системных значков управляет приложение. Пример есть в `MainActivity.kt`. Каталог `src/legacy` для интеграции не требуется.
+
 ### Как устроен интерфейс
 
-`SessionChatUi` — единственный публичный composable модуля:
+Точка входа в чат — `SessionChatUi`.
 
 ```kotlin
 @Composable
@@ -72,6 +96,8 @@ fun SessionChatUi(
     onConversationSelected: (String) -> Unit,
     onSendMessage: (String) -> Unit,
     modifier: Modifier = Modifier.fillMaxSize(),
+    actions: SessionChatActions = SessionChatActions(),
+    isDarkTheme: Boolean = isSystemInDarkTheme(),
 )
 ```
 
@@ -89,6 +115,7 @@ data class SessionChatUiState(
     val conversations: List<SessionConversation>,
     val messages: List<SessionMessage>,
     val isReplyInputEnabled: Boolean,
+    val profileName: String = "B",
 )
 ```
 
@@ -108,39 +135,30 @@ data class SessionChatUiState(
 
 ```kotlin
 setContent {
+    val isDarkTheme = isSystemInDarkTheme()
     val uiState by chatViewModel.uiState.collectAsState()
 
     SessionChatUi(
         state = uiState,
-        onConversationSelected = chatViewModel::onConversationOpened,
-        onSendMessage = chatViewModel::onMessageSubmitted,
+        onConversationSelected = { chatViewModel.open(it) },
+        onSendMessage = chatViewModel::send,
+        isDarkTheme = isDarkTheme,
+        actions = rememberDemoActions(chatViewModel, lifecycle, isDarkTheme),
     )
 }
 ```
 
-`BusinessChatViewModel` выполняет связку с бизнес-модулем:
+### Подключение к другому приложению
 
-1. Создаёт `BusinessLogic` через `BusinessLogicFactory`.
-2. Собирает `messagesToUser`.
-3. Каждое входящее значение добавляет как `SessionMessage(isOutgoing = false)` и включает ввод.
-4. При отправке пользователя добавляет `SessionMessage(isOutgoing = true)`, выключает ввод и вызывает `sendByClient(text)`.
+Модулю `:ui` нужны состояние и callbacks. Пример интеграции доступен в `app/.../DemoActions.kt`.
 
-Так пользователь может ответить только после входящего сообщения сценария. Это решение demo-приложения, а не ограничение самого UI-компонента.
+- `onCreateChat(title)` добавляет диалог в состояние и возвращает его ID. При открытии и выходе приложение получает `onConversationSelected(id)` и `onCloseChat()`.
+- `onRenameProfile(name)` обновляет имя владельца. Поиск работает по названиям чатов и тексту сообщений в памяти.
+- `onAttach(id)` и `onRecord(id)` передают ID чата приложению. Оно выбирает файл или записывает звук, затем добавляет сообщение с `SessionAttachment`. Нажатие вызывает `onOpenAttachment`, долгое нажатие открывает меню копирования.
+- Если callback создания, профиля, вложений или записи отсутствует, соответствующая кнопка скрыта. Доступность ввода контролирует `isReplyInputEnabled`.
+- Для последнего исходящего сообщения с `isSent = true` видны подпись и галочка. В демо статус означает локальное добавление в историю. При интеграции передавайте `isSent = false` до подтверждения отправки.
 
-### Что работает и что является заглушкой
-
-Работает:
-
-- открытие диалога и возврат к списку системной кнопкой «Назад»;
-- вывод входящих и исходящих сообщений;
-- отправка текста кнопкой или IME;
-- прокрутка к последнему сообщению;
-- блокировка ввода через `isReplyInputEnabled`.
-
-Пока не имеет функциональности:
-
-- кнопка микрофона — только визуальный элемент;
-- вложения, запись голоса, поиск, управление несколькими сценариями и хранение истории сообщений.
+Демо хранит историю в ViewModel. Только текст из `active-config` дополнительно передаётся в `sendByClient`. Окончание сценария не блокирует локальную переписку. Вложения остаются на устройстве, голосовые записи создаются в кэше приложения. При уходе в фон активная запись отменяется. Для записи требуется разрешение `RECORD_AUDIO` в приложении.
 
 ### Legacy Session: что это и зачем оставлен
 

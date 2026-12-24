@@ -8,9 +8,10 @@
     <TextView
         android:id="@+id/dateBreakTextView"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/large_spacing"
+        android:layout_height="wrap_content"
+        android:paddingVertical="@dimen/very_small_spacing"
         android:gravity="center"
-        android:textColor="@color/classic_dark_6"
+        android:textColor="?android:textColorPrimary"
         android:textSize="@dimen/small_font_size"
         android:textStyle="bold"
         android:visibility="gone" />
@@ -41,13 +42,30 @@
         </LinearLayout>
     </FrameLayout>
 
-    <TextView
+    <LinearLayout
         android:id="@+id/sessionMessageStatus"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="end"
         android:layout_marginHorizontal="@dimen/medium_spacing"
         android:layout_marginBottom="@dimen/small_spacing"
-        android:gravity="end"
-        android:textColor="?message_status_color"
-        android:textSize="@dimen/very_small_font_size" />
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2dp"
+            android:includeFontPadding="false"
+            android:text="@string/session_sent"
+            android:textColor="?message_status_color"
+            android:textSize="@dimen/very_small_font_size" />
+
+        <ImageView
+            android:layout_width="@dimen/message_spacing"
+            android:layout_height="@dimen/message_spacing"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_circle_check"
+            android:tint="?message_status_color" />
+    </LinearLayout>
 </LinearLayout>

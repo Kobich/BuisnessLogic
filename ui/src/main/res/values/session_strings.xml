@@ -1,0 +1,17 @@
+<resources>
+    <string name="session_sent">Sent</string>
+    <string name="session_profile">Profile name</string>
+    <string name="session_back">Back to chats</string>
+    <string name="session_new">New chat</string>
+    <string name="session_search">Search chats and messages</string>
+    <string name="session_attach">Attach file</string>
+    <string name="session_record">Record voice message</string>
+    <string name="session_send">Send</string>
+    <string name="session_message">Message</string>
+    <string name="session_empty">No results</string>
+    <string name="session_disabled">Replies disabled</string>
+    <string name="session_info">Chat details</string>
+    <string name="session_copy">Copy</string>
+    <string name="session_messages">Messages: %1$d</string>
+    <string name="session_name">Chat name</string>
+</resources>

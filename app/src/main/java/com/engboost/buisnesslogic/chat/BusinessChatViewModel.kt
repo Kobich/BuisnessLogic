@@ -4,13 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.engboost.buisnesslogic.api.BusinessLogic
+import com.engboost.buisnesslogic.ui.session.model.SessionAttachment
 import com.engboost.buisnesslogic.ui.session.model.SessionChatUiState
 import com.engboost.buisnesslogic.ui.session.model.SessionConversation
 import com.engboost.buisnesslogic.ui.session.model.SessionMessage
-import java.time.Instant
-import java.time.ZoneId
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import java.time.format.FormatStyle
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -20,109 +21,76 @@ class BusinessChatViewModel(
     private val businessLogic: BusinessLogic,
     configPath: String,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(initialState())
+    private val _uiState = MutableStateFlow(
+        SessionChatUiState(
+            conversations = listOf(SessionConversation(BUSINESS_CHAT_ID, "Business logic", "", "")),
+            isReplyInputEnabled = true,
+        )
+    )
     val uiState = _uiState.asStateFlow()
+    private var openedId: String? = null
 
     init {
         viewModelScope.launch {
-            businessLogic.messagesToUser.collect(::onModuleMessageReceived)
+            businessLogic.messagesToUser.collect { append(BUSINESS_CHAT_ID, it, outgoing = false) }
         }
         businessLogic.start()
         businessLogic.loadConfig(configPath)
     }
 
-    fun onConversationOpened(conversationId: String) {
+    fun open(id: String?) {
+        openedId = id
+        if (id == null) return
         _uiState.update { state ->
-            state.copy(
-                conversations = state.conversations.map { conversation ->
-                    if (conversation.id == conversationId) {
-                        conversation.copy(unreadCount = 0)
-                    } else {
-                        conversation
-                    }
-                },
-            )
+            state.copy(conversations = state.conversations.map {
+                if (it.id == id) it.copy(unreadCount = 0) else it
+            })
         }
     }
 
-    fun onMessageSubmitted(message: String) {
-        val text = message.trim()
-        val state = _uiState.value
-        if (text.isEmpty() || !state.isReplyInputEnabled) return
-
-        val sentAt = currentTimeText()
-        _uiState.update { currentState ->
-            currentState.copy(
-                messages = currentState.messages + SessionMessage(
-                    id = "client-${currentState.messages.size}",
-                    conversationId = BUSINESS_CHAT_ID,
-                    text = text,
-                    timestamp = sentAt,
-                    isOutgoing = true,
-                ),
-                conversations = currentState.conversations.map { conversation ->
-                    if (conversation.id == BUSINESS_CHAT_ID) {
-                        conversation.copy(
-                            preview = text,
-                            timestamp = sentAt,
-                            unreadCount = 0,
-                        )
-                    } else {
-                        conversation
-                    }
-                },
-                isReplyInputEnabled = false,
-            )
-        }
-        businessLogic.sendByClient(text)
+    fun createChat(title: String): String {
+        val chat = SessionConversation(UUID.randomUUID().toString(), title, "", "")
+        _uiState.update { it.copy(conversations = listOf(chat) + it.conversations) }
+        return chat.id
     }
 
-    private fun onModuleMessageReceived(message: String) {
-        val receivedAt = currentTimeText()
+    fun renameProfile(name: String) {
+        _uiState.update { it.copy(profileName = name) }
+    }
+
+    fun send(text: String) {
+        val id = openedId ?: return
+        if (text.isBlank()) return
+        // Local demo history is independent of the mock's answer window.
+        append(id, text, outgoing = true)
+        if (id == BUSINESS_CHAT_ID) businessLogic.sendByClient(text)
+    }
+
+    fun attach(id: String, label: String, attachment: SessionAttachment) {
+        append(id, label, outgoing = true, attachment)
+    }
+
+    private fun append(id: String, text: String, outgoing: Boolean, attachment: SessionAttachment? = null) {
+        val time = LocalTime.now().format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+        val message = SessionMessage(
+            UUID.randomUUID().toString(), id, text, time, outgoing, attachment = attachment,
+        )
         _uiState.update { state ->
+            val chat = state.conversations.first { it.id == id }
+            val updated = chat.copy(
+                preview = text,
+                timestamp = time,
+                unreadCount = if (outgoing || openedId == id) 0 else chat.unreadCount + 1,
+            )
             state.copy(
-                messages = state.messages + SessionMessage(
-                    id = "module-${state.messages.size}",
-                    conversationId = BUSINESS_CHAT_ID,
-                    text = message,
-                    timestamp = receivedAt,
-                    isOutgoing = false,
-                ),
-                conversations = state.conversations.map { conversation ->
-                    if (conversation.id == BUSINESS_CHAT_ID) {
-                        conversation.copy(
-                            preview = message,
-                            timestamp = receivedAt,
-                            unreadCount = 1,
-                        )
-                    } else {
-                        conversation
-                    }
-                },
-                isReplyInputEnabled = true,
+                messages = state.messages + message,
+                conversations = listOf(updated) + (state.conversations - chat),
             )
         }
     }
-
-    private fun initialState() = SessionChatUiState(
-        conversations = listOf(
-            SessionConversation(
-                id = BUSINESS_CHAT_ID,
-                title = "Business logic",
-                preview = "No messages",
-                timestamp = "",
-            ),
-        ),
-    )
-
-    private fun currentTimeText(): String = TIME_FORMATTER.format(Instant.now())
 
     private companion object {
         const val BUSINESS_CHAT_ID = "active-config"
-
-        val TIME_FORMATTER: DateTimeFormatter = DateTimeFormatter
-            .ofPattern("h:mm a", Locale.US)
-            .withZone(ZoneId.systemDefault())
     }
 
     class Factory(

@@ -4,63 +4,80 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.engboost.buisnesslogic.ui.R
 import com.engboost.buisnesslogic.ui.session.model.SessionMessage
 
-class SessionMessageAdapter : ListAdapter<SessionMessage, SessionMessageAdapter.ViewHolder>(MessageDiffCallback) {
+internal data class MessageRow(
+    val message: SessionMessage,
+    val showTime: Boolean,
+    val showSent: Boolean,
+)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val layout = if (viewType == TYPE_OUTGOING) {
-            R.layout.session_v2_visible_message_outgoing
-        } else {
-            R.layout.session_v2_visible_message_incoming
-        }
-        val view = LayoutInflater.from(parent.context).inflate(layout, parent, false)
-        return ViewHolder(view as ViewGroup)
-    }
-
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(
-            message = getItem(position),
-            isFirstMessage = position == 0,
+internal fun List<SessionMessage>.toMessageRows(): List<MessageRow> {
+    val lastSent = indexOfLast { it.isOutgoing }
+    return mapIndexed { index, message ->
+        MessageRow(
+            message,
+            showTime = message.timestamp != getOrNull(index - 1)?.timestamp,
+            showSent = index == lastSent && message.isSent,
         )
     }
+}
 
-    override fun getItemViewType(position: Int): Int =
-        if (getItem(position).isOutgoing) TYPE_OUTGOING else TYPE_INCOMING
+internal class SessionMessageAdapter(
+    private val onClick: (SessionMessage) -> Unit,
+    private val onLongClick: (SessionMessage) -> Unit,
+) : ListAdapter<MessageRow, SessionMessageAdapter.ViewHolder>(Diff) {
 
-    class ViewHolder(
-        private val root: ViewGroup,
-    ) : RecyclerView.ViewHolder(root) {
-        private val dateBreak = root.findViewById<TextView>(R.id.dateBreakTextView)
-        private val text = root.findViewById<TextView>(R.id.sessionMessageText)
-        private val status = root.findViewById<TextView>(R.id.sessionMessageStatus)
+    override fun getItemViewType(position: Int) = if (getItem(position).message.isOutgoing) {
+        R.layout.session_v2_visible_message_outgoing
+    } else {
+        R.layout.session_v2_visible_message_incoming
+    }
 
-        fun bind(
-            message: SessionMessage,
-            isFirstMessage: Boolean,
-        ) {
-            text.text = message.text
-            dateBreak.text = message.timestamp
-            dateBreak.visibility = if (isFirstMessage) View.VISIBLE else View.GONE
-            status.visibility = if (message.isOutgoing) View.VISIBLE else View.GONE
-            status.text = if (message.isOutgoing) "Sending …" else ""
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        ViewHolder(LayoutInflater.from(parent.context).inflate(viewType, parent, false))
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val row = getItem(position)
+        val message = row.message
+        holder.time.text = message.timestamp
+        holder.time.isVisible = row.showTime
+        holder.status?.isVisible = row.showSent
+        holder.text.text = message.text
+        val icon = message.attachment?.let {
+            val drawable = if (it.isVoice) R.drawable.session_play else R.drawable.session_ic_file
+            val size = holder.text.resources.getDimensionPixelSize(R.dimen.medium_spacing)
+            holder.text.context.getDrawable(drawable)?.mutate()?.apply {
+                setTint(holder.text.currentTextColor)
+                setBounds(0, 0, size, size)
+            }
+        }
+        holder.text.compoundDrawablePadding = holder.text.resources.getDimensionPixelSize(R.dimen.small_spacing)
+        holder.text.setCompoundDrawablesRelative(icon, null, null, null)
+        holder.bubble.setOnClickListener { onClick(message) }
+        holder.bubble.setOnLongClickListener {
+            onLongClick(message)
+            true
         }
     }
 
-    private object MessageDiffCallback : DiffUtil.ItemCallback<SessionMessage>() {
-        override fun areItemsTheSame(oldItem: SessionMessage, newItem: SessionMessage) =
-            oldItem.id == newItem.id
-
-        override fun areContentsTheSame(oldItem: SessionMessage, newItem: SessionMessage) =
-            oldItem == newItem
+    class ViewHolder(root: View) : RecyclerView.ViewHolder(root) {
+        val time: TextView = root.findViewById(R.id.dateBreakTextView)
+        val text: TextView = root.findViewById(R.id.sessionMessageText)
+        val bubble = text.parent as View
+        val status: View? = root.findViewById(R.id.sessionMessageStatus)
     }
 
-    private companion object {
-        const val TYPE_INCOMING = 0
-        const val TYPE_OUTGOING = 1
+    private object Diff : DiffUtil.ItemCallback<MessageRow>() {
+        override fun areItemsTheSame(oldItem: MessageRow, newItem: MessageRow) =
+            oldItem.message.id == newItem.message.id
+
+        override fun areContentsTheSame(oldItem: MessageRow, newItem: MessageRow) =
+            oldItem == newItem
     }
 }
